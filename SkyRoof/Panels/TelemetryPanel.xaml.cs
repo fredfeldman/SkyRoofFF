@@ -83,6 +83,11 @@ namespace SkyRoof
     }
 
     // called on the thread of the SDR
+    internal void ProcessWidebandSamples(DataEventArgs<Complex32> e)
+    {
+      Session.ProcessWidebandSamples(e);
+    }
+
     internal void ProcessSamples(DataEventArgs<Complex32> e)
     {
       Session.ProcessSamples(e);

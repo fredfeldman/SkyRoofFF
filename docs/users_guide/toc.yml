@@ -99,6 +99,8 @@ items:
       href: recevie_sstv.md
     - name: Receive SSDV Images
       href: receive_ssdv.md
+    - name: Receive Meteor Pictures
+      href: receive_meteor.md
     - name: Receive CODEC2 Voice Messages
       href: receive_voice.md
     - name: Receive FSK & AFSK Telemetry

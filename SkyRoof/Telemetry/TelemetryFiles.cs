@@ -94,6 +94,61 @@ namespace SkyRoof
 
 
     //----------------------------------------------------------------------------------------------
+    //                                        meteor pictures
+    //----------------------------------------------------------------------------------------------
+    // a few strips say nothing about the weather
+    private const int MIN_LRPT_STRIPS_TO_SAVE = 6;
+
+    /// <summary>Saves all pictures of the pass and the metadata. Returns the path of each picture</summary>
+    internal static Dictionary<int, string> SaveLrptPictures(LrptReport report, LrptPictures pictures)
+    {
+      var paths = new Dictionary<int, string>();
+      if (LrptPicture.GetHeight(report) < MIN_LRPT_STRIPS_TO_SAVE * LrptImageDecoder.STRIP_LINES) return paths;
+
+      try
+      {
+        string folder = Path.Combine(Utils.GetUserDataFolder(), "MeteorImages");
+        Directory.CreateDirectory(folder);
+        var satellite = pictures.Snapshot.Satellite;
+        string sat = string.Concat((satellite?.name ?? "Unknown").Split(Path.GetInvalidFileNameChars()));
+        string name = Path.Combine(folder, $"{report.StartUtc.ToLocalTime():yyyyMMdd_HHmmss}_{sat}");
+
+        foreach (int channel in LrptPicture.GetPictures(report))
+        {
+          string path = $"{name}_{(channel == LrptImageInfo.COLOR ? "color" : $"ch{channel}")}.png";
+          LrptPicture.SavePng(LrptPicture.Render(report, channel, pictures.IsNorthbound), path);
+          paths[channel] = path;
+        }
+
+        var meta = new
+        {
+          report.StartUtc,
+          report.LastUtc,
+          Satellite = satellite?.name,
+          Norad = satellite?.norad_cat_id,
+          Transmitter = pictures.Snapshot.Transmitter?.description,
+          TransmitterUuid = pictures.Snapshot.Transmitter?.uuid,
+          Channels = report.Channels.Select(c => c.Number),
+          Width = LrptImageDecoder.WIDTH,
+          Height = LrptPicture.GetHeight(report),
+          Turned = pictures.IsNorthbound,
+          report.FrameCount,
+          report.BadFrameCount,
+          BestSnrDb = Math.Round(report.BestSnrDb, 1)
+        };
+        File.WriteAllText(name + ".json", JsonConvert.SerializeObject(meta, Formatting.Indented));
+      }
+      catch (Exception e)
+      {
+        Log.Error(e, "Failed to save Meteor pictures");
+      }
+      return paths;
+    }
+
+
+
+
+    //----------------------------------------------------------------------------------------------
     //                                         ssdv images
     //----------------------------------------------------------------------------------------------
     // fragments an image must carry before it is written to disk — see ShouldSaveImage for why two is

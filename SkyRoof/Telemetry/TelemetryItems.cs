@@ -420,6 +420,67 @@ namespace SkyRoof
     };
   }
 
+  /// <summary>The pictures that one decoder has received from a Meteor satellite</summary>
+  internal sealed class LrptPictures(DecodeSnapshot snapshot, bool isNorthbound)
+  {
+    internal readonly DecodeSnapshot Snapshot = snapshot;
+    // the satellite that flies to the north scans the picture from the bottom to the top, and from the right to the left
+    internal readonly bool IsNorthbound = isNorthbound;
+    internal readonly SortedDictionary<int, TelemetryNode> Nodes = new();
+    internal LrptReport Report = new();
+    internal bool Final;
+    // how many frames are already in the total of the pass
+    internal int CountedFrames;
+  }
+
+  /// <summary>One of the pictures of the pass: the tree node's Tag</summary>
+  internal sealed class LrptImageInfo(LrptPictures pictures, int channel) : IImageNodeInfo
+  {
+    /// <summary>Stands for the picture that is made of two or three channels</summary>
+    internal const int COLOR = 0;
+
+    private LrptReport? RenderedReport;
+    private BitmapSource? Rendering;
+
+    // it is large, and most of the time it is not on display
+    public BitmapSource? Bitmap
+    {
+      get
+      {
+        if (RenderedReport != pictures.Report) Rendering = LrptPicture.Render(pictures.Report, channel, pictures.IsNorthbound);
+        RenderedReport = pictures.Report;
+        return Rendering;
+      }
+    }
+
+    public string? Text => null;
+    public string? SavedPath { get; internal set; }
+    internal string Name => channel == COLOR ? "Color" : $"Channel {channel}";
+
+    public string Describe()
+    {
+      var report = pictures.Report;
+      double framesTotal = Math.Max(1, report.FrameCount + report.BadFrameCount);
+      return
+        $"Sat: {pictures.Snapshot.Transmitter?.Satellite?.name ?? "Unknown"}\r\n" +
+        $"Tx: {pictures.Snapshot.Transmitter?.description}\r\n" +
+        $"Picture: {Name}, {LrptPicture.Describe(channel, report)}\r\n" +
+        $"Size: {LrptImageDecoder.WIDTH} x {LrptPicture.GetHeight(report)}\r\n" +
+        $"Orientation: north is up{(pictures.IsNorthbound ? ", turned by 180\u00B0" : "")}\r\n" +
+        $"Started: {ClockWidget.Stamp(report.StartUtc, "yyyy-MM-dd HH:mm:ss")}\r\n" +
+        $"Status: {(pictures.Final ? "complete" : "receiving...")}\r\n" +
+        $"SNR: {report.SnrDb:F1} dB, best {report.BestSnrDb:F1} dB\r\n" +
+        $"Frequency error: {report.OffsetHz:+0;-0;0} Hz\r\n" +
+        $"Frames: {report.FrameCount}, damaged {report.BadFrameCount} ({100 * report.BadFrameCount / framesTotal:F1}%)\r\n" +
+        (SavedPath != null ? $"Saved: {SavedPath}\r\n" : "");
+    }
+
+    public string SaveFilter => "PNG Image|*.png";
+    public string SaveFileName => $"{pictures.Report.StartUtc.ToLocalTime():yyyyMMdd_HHmmss}_{Name.Replace(' ', '_')}.png";
+    public void SaveAs(string path) { if (Bitmap is { } bitmap) LrptPicture.SavePng(bitmap, path); }
+    public bool CanSave => true;
+  }
+
   /// <summary>Where one decoded frame's tree leaf belongs, and whether the assembler kept it. Both
   /// questions can only be answered on the decode thread — the type tests read the live assemblers, and
   /// the accept flag is what their <c>Push</c> calls set as they run — so the answer travels to the UI

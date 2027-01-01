@@ -10,6 +10,7 @@ namespace SkyRoof.Satellites
     public static SignalParams? Resolve(SatnogsDbTransmitter tx)
     {
       if (tx == null) return null;
+      if (HasLrpt(tx)) return new SignalParams(LrptDemodulator.BAUD, Modulation.Other, Framing.Unknown, AudioSampleRate);
       if (HasOrbcomm(tx)) return new SignalParams(OrbcommDemodulator.BAUD, Modulation.Other, Framing.Unknown, AudioSampleRate);
 
       // Ordered resolution layers, highest priority first. Each layer is a partial GrSatsInfo. manual (the
@@ -183,6 +184,15 @@ namespace SkyRoof.Satellites
 
     public static bool IsOrbcommSatellite(SatnogsDbSatellite satellite) =>
       satellite.name?.StartsWith("ORBCOMM", StringComparison.OrdinalIgnoreCase) == true;
+
+
+    /// <summary>True for the pictures of the Meteor weather satellites. In the database there are transmitters for the rates
+    /// of 72000 and 80000 on the same frequencies, the satellite uses one of them at a time</summary>
+    public static bool HasLrpt(SatnogsDbTransmitter? tx)
+    {
+      if (tx?.Satellite?.name == null || tx.manual?.modulation != null) return false;
+      return tx.Satellite.name.Contains("METEOR", StringComparison.OrdinalIgnoreCase) && tx.mode == "LRPT";
+    }
 
 
     /// <summary>Apply CCSDS-specific carry-through facts (block variant + satyaml overrides) to the

@@ -282,6 +282,7 @@ namespace SkyRoof
     {
       lock (WidebandAnalyzerLock) WidebandSpectrumAnalyzer?.StartProcessing(e);
       ctx.Slicer?.StartProcessing(e);
+      ctx.TelemetryPanel?.ProcessWidebandSamples(e);
     }
 
     internal void ConfigureWaterfall()

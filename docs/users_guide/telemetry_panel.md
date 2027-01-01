@@ -34,6 +34,8 @@ nothing extra to turn on:
 
 The packets of the **Orbcomm** satellites on 137 MHz are decoded as well, see [Orbcomm](#orbcomm) below.
 
+The pictures of the **Meteor** weather satellites are described in [Receive Meteor Pictures](receive_meteor.md).
+
 The rest of this page describes telemetry frame decoding.
 
 If the selected transmitter uses an unsupported modulation, or its parameters are unknown, the panel names

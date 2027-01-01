@@ -696,6 +696,63 @@ namespace SkyRoof
 
 
     //----------------------------------------------------------------------------------------------
+    //                                        meteor pictures
+    //----------------------------------------------------------------------------------------------
+    // called when the receiver is disposed. The pictures are saved here for the same reason as the Orbcomm report
+    private void LrptCompletedHandler(LrptReport report, LrptPictures pictures)
+    {
+      var paths = TelemetryFiles.SaveLrptPictures(report, pictures);
+      BeginInvoke(() => ShowLrpt(report, pictures, true, paths));
+    }
+
+    private void ShowLrpt(LrptReport report, LrptPictures pictures, bool final, Dictionary<int, string>? paths = null)
+    {
+      // an update that was posted before the receiver was disposed
+      if (pictures.Final && !final) return;
+      pictures.Final |= final;
+      pictures.Report = report;
+
+      var (passNode, txPassInfo) = EnsureCurrentPassNode(pictures.Snapshot);
+      txPassInfo.HasValidFrame = true;
+      passNode.IsGrayed = false;
+      txPassInfo.FrameCount += report.FrameCount - pictures.CountedFrames;
+      pictures.CountedFrames = report.FrameCount;
+      if (double.IsNaN(txPassInfo.MaxSnrDb) || report.BestSnrDb > txPassInfo.MaxSnrDb) txPassInfo.MaxSnrDb = report.BestSnrDb;
+
+      foreach (int channel in LrptPicture.GetPictures(report))
+      {
+        if (!pictures.Nodes.TryGetValue(channel, out var node))
+        {
+          pictures.Nodes[channel] = node = new TelemetryNode { Tag = new LrptImageInfo(pictures, channel) };
+          txPassInfo.ImageCount++;
+          // the color picture is made of the others
+          if (channel != LrptImageInfo.COLOR) LogReception(pictures.Snapshot, "Meteor picture");
+          Tree.AddLeaf(passNode, node);
+        }
+
+        var info = (LrptImageInfo)node.Tag!;
+        if (paths?.TryGetValue(channel, out string? path) == true) info.SavedPath = path;
+        node.Text = $"{ClockWidget.Stamp(report.StartUtc, "HH:mm:ss")}  {info.Name}  {LrptPicture.GetHeight(report)} lines";
+        UpdateContent(node);
+      }
+
+      if (!final) SetStatus("DECODING...", TelemetryStatus.Decoding);
+      UpdateContent(passNode);
+    }
+
+    // the direction of the flight now
+    private static bool IsNorthbound(SatnogsDbSatellite? satellite)
+    {
+      if (satellite?.Tle == null) return false;
+      var now = satellite.Tracker.Predict(DateTime.UtcNow);
+      var later = satellite.Tracker.Predict(DateTime.UtcNow.AddSeconds(20));
+      return now != null && later != null && later.Latitude.Degrees > now.Latitude.Degrees;
+    }
+
+
+
+
+    //----------------------------------------------------------------------------------------------
     //                                         save to file
     //----------------------------------------------------------------------------------------------
     // mirror everything shown in the tree to the file: the date and time, satellite, transmitter

@@ -63,6 +63,7 @@ Please report problems with SkyRoof FF [here](https://github.com/fredfeldman/Sky
 - [Decode Telemetry from PEARL-1C](decode_telemetry.md)
 - [Receive SSTV Images](recevie_sstv.md)
 - [Receive SSDV Images](receive_ssdv.md)
+- [Receive Meteor Pictures](receive_meteor.md)
 - [Receive CODEC2 Voice Messages](receive_voice.md)
 - [Receive FSK & AFSK Telemetry](fsk_afsk_telemetry.md)
 - [Control the Rotator with the S.A.T. or PstRotator](control_rotator_sat_pstrotator.md)

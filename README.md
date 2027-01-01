@@ -55,6 +55,8 @@ The website, the discussion group and the installers of the original project do 
 
 **Telemetry**
 
+- [Meteor pictures](docs/users_guide/receive_meteor.md). The LRPT signal of the Meteor weather satellites on 137 MHz is
+  decoded in the Telemetry panel, and the pictures are saved as PNG files.
 - [Orbcomm decoder](docs/users_guide/telemetry_panel.md#orbcomm) for the 137-138 MHz downlink. It shows the signal
   quality, the position reported by the satellite, the list of channels and the packet statistics. Tested with
   signals received from the satellites. The messages of the subscribers are only counted, never shown or saved;

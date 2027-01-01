@@ -7,6 +7,9 @@ using VE3NEA;
 
 namespace SkyRoof
 {
+  /// <summary>The place of the received signal, relative to the center frequency of the SDR, and how fast it moves</summary>
+  public record SlicerTarget(double OffsetHz, double RateHzPerSec);
+
   public unsafe class Slicer : ThreadedProcessor<Complex32>
   {
     public enum Mode { USB, LSB, USB_D, LSB_D, CW, FM, FM_D }
@@ -34,6 +37,8 @@ namespace SkyRoof
     private DataEventArgsPool<Complex32> ComplexArgsPool = new();
     private double RationalResamplerInputRate;
     private double offset;
+    // without the offset of the mode. For the receivers that take the samples directly from the SDR
+    public SlicerTarget? Target { get; private set; }
     public Mode CurrentMode, NewMode;
    
 
@@ -74,6 +79,7 @@ namespace SkyRoof
     {
       if (!Enabled) return;
       this.offset = offset;
+      Target = new(offset, rateHzPerSec);
 
       double offsetHz = offset;
       if (CurrentMode != Mode.CW) offsetHz += ModeOffsets[(int)CurrentMode];

@@ -10,7 +10,7 @@ To open the panel, click on **View / Reception Log** in the main menu. The log i
 SkyRoof makes one entry for each transmitter in each pass of the satellite. Only the satellite that is
 [selected](satellite_selector.md) is logged, and only while it is above the horizon. An entry is made when:
 
-- something is **decoded**: telemetry frames, images, voice messages or Orbcomm packets in the
+- something is **decoded**: telemetry frames, images, Meteor pictures, voice messages or Orbcomm packets in the
   [Telemetry](telemetry_panel.md) panel, or messages in the [FT4 Console](ft4_console_panel.md). These panels
   must be open;
 - there is a **signal** in the passband of the receiver for at least 5 seconds within a minute, even if nothing

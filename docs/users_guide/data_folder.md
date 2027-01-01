@@ -60,6 +60,8 @@ images, decoded telemetry and FT4 messages are not copied. The two programs do n
     decoded by the [Telemetry](telemetry_panel.md) panel, saved automatically as JPEG files with a
     JSON metadata sidecar. The sidecar also holds the received packets, which is what lets a picture
     be [combined with its earlier receptions](receive_ssdv.md#combining-passes);
+- **MeteorImages** - [pictures of the Meteor weather satellites](receive_meteor.md), saved automatically as PNG files
+    with a JSON metadata sidecar;
 - **Codec2Voice** - [Codec2 voice messages](receive_voice.md) decoded by the
     [Telemetry](telemetry_panel.md) panel, saved automatically as WAV files with a JSON metadata
     sidecar;
