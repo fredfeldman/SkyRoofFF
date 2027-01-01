@@ -261,6 +261,7 @@ namespace SkyRoof
 
     private void StopSdr()
     {
+      ctx.RecorderPanel?.StopRawCapture();
       ctx.Sdr?.Dispose();
       ctx.Sdr = null;
       UpdateSdrLabel();
@@ -280,6 +281,7 @@ namespace SkyRoof
 
     private void Sdr_DataAvailable(object? sender, DataEventArgs<Complex32> e)
     {
+      ctx.RecorderPanel?.AddRawSamples(e);
       lock (WidebandAnalyzerLock) WidebandSpectrumAnalyzer?.StartProcessing(e);
       ctx.Slicer?.StartProcessing(e);
       ctx.TelemetryPanel?.ProcessWidebandSamples(e);
