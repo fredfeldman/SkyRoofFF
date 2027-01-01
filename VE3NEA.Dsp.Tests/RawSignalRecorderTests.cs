@@ -24,7 +24,8 @@ namespace VE3NEA.Dsp.Tests
     [Fact]
     public void AllSamples_AreSaved()
     {
-      var expected = new List<Complex32>();
+      var expected = new List<short>();
+      int sampleCount = 0;
       bool finished = false;
 
       var recorder = new RawSignalRecorder(BaseName, RATE, "SDR", "SAT");
@@ -34,9 +35,12 @@ namespace VE3NEA.Dsp.Tests
       for (int i = 0; i < 20; i++)
       {
         args.Count = i == 19 ? 1000 : BLOCK;
-        for (int k = 0; k < BLOCK; k++) args.Data[k] = new(i + k * 1e-6f, -k);
-        expected.AddRange(args.Data.Take(args.Count));
-        args.Utc = T0.AddSeconds((double)expected.Count / RATE);
+        for (int k = 0; k < BLOCK; k++) args.Data[k] = new((k % 65536 - 32768) / 32768f, i / 32768f);
+        // out of range
+        args.Data[0] = new(1.5f, -1.5f);
+        for (int k = 0; k < args.Count; k++) expected.AddRange(k == 0 ? [short.MaxValue, short.MinValue] : [(short)(k % 65536 - 32768), (short)i]);
+        sampleCount += args.Count;
+        args.Utc = T0.AddSeconds((double)sampleCount / RATE);
         recorder.AddSamples(args, 137_900_000);
       }
       recorder.Dispose();
@@ -45,17 +49,26 @@ namespace VE3NEA.Dsp.Tests
       finished.Should().BeTrue();
       recorder.Error.Should().BeNull();
       recorder.SamplesDropped.Should().Be(0);
-      recorder.SamplesWritten.Should().Be(expected.Count);
+      recorder.SamplesWritten.Should().Be(sampleCount);
 
+      recorder.BytesWritten.Should().Be(expected.Count * sizeof(short));
       var bytes = File.ReadAllBytes(BaseName + RawSignalRecorder.DATA_EXTENSION);
-      MemoryMarshal.Cast<byte, Complex32>(bytes).SequenceEqual(CollectionsMarshal.AsSpan(expected)).Should().BeTrue();
+      MemoryMarshal.Cast<byte, short>(bytes).SequenceEqual(CollectionsMarshal.AsSpan(expected)).Should().BeTrue();
 
       var meta = ReadMetadata();
-      ((string)meta["global"]!["core:datatype"]!).Should().Be("cf32_le");
+      ((string)meta["global"]!["core:datatype"]!).Should().Be("ci16_le");
       ((double)meta["global"]!["core:sample_rate"]!).Should().Be(RATE);
       meta["captures"]!.Should().HaveCount(1);
       ((double)meta["captures"]![0]!["core:frequency"]!).Should().Be(137_900_000);
       File.ReadAllText(BaseName + RawSignalRecorder.META_EXTENSION).Should().Contain("2027-01-01T12:00:00.000Z");
+    }
+
+    [Fact]
+    public void FileName_IsSameAsInDecoderSdr()
+    {
+      var utc = new DateTime(2027, 1, 1, 17, 36, 29, DateTimeKind.Utc);
+      RawSignalRecorder.BuildFileName(utc, 440_500_000, 20e6).Should().Be("2027-01-01_173629_440.500MHz_20MSps");
+      RawSignalRecorder.BuildFileName(utc, 137_737_041.3, 2.5e6).Should().Be("2027-01-01_173629_137.737MHz_2.5MSps");
     }
 
     [Fact]

@@ -1,5 +1,6 @@
 using System.Buffers;
 using System.Collections.Concurrent;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using MathNet.Numerics;
 using Newtonsoft.Json;
@@ -11,11 +12,15 @@ namespace SkyRoof
 {
   // Writes the whole SDR bandwidth to disk, unprocessed, as a SigMF recording: the samples go to the
   // .sigmf-data file, and the sampling rate, center frequency and time go to the .sigmf-meta file.
-  // At millions of samples per second the recording does not fit in memory, and it is too large for a .wav file
+  // At millions of samples per second the recording does not fit in memory, and it is too large for a .wav file.
+  // The file names and the sample format are the same as in DecoderSDR, the programs share the folder
   public class RawSignalRecorder : IDisposable
   {
     public const string DATA_EXTENSION = ".sigmf-data";
     public const string META_EXTENSION = ".sigmf-meta";
+
+    // I and Q, 16 bits each
+    private const int BYTES_PER_SAMPLE = 2 * sizeof(short);
 
     // stop before the disk is full, other programs need some space too
     public const long MIN_FREE_BYTES = 2L << 30;
@@ -53,7 +58,7 @@ namespace SkyRoof
     public readonly string BaseFileName;
     public long SamplesWritten => Interlocked.Read(ref samplesWritten);
     public long SamplesDropped => Interlocked.Read(ref samplesDropped);
-    public long BytesWritten => SamplesWritten * Marshal.SizeOf<Complex32>();
+    public long BytesWritten => SamplesWritten * BYTES_PER_SAMPLE;
     public TimeSpan Duration => TimeSpan.FromSeconds(SamplesWritten / SampleRate);
 
     // why the recording has ended, null if it was stopped by the user
@@ -61,6 +66,13 @@ namespace SkyRoof
 
     // all data are in the file. Called in the writer thread
     public event EventHandler? Finished;
+
+    // e.g. 2027-01-01_173629_440.500MHz_20MSps, the time is UTC
+    public static string BuildFileName(DateTime utc, double frequency, double sampleRate)
+    {
+      return string.Create(CultureInfo.InvariantCulture,
+        $"{utc:yyyy-MM-dd_HHmmss}_{frequency / 1e6:0.000}MHz_{sampleRate / 1e6:0.###}MSps");
+    }
 
     public RawSignalRecorder(string baseFileName, double sampleRate, string hardware, string description)
     {
@@ -152,8 +164,8 @@ namespace SkyRoof
 
     private void WriteBlocks()
     {
-      int sampleSize = Marshal.SizeOf<Complex32>();
       long nextCheck = 0;
+      short[] values = [];
 
       foreach (var block in Queue.GetConsumingEnumerable())
       {
@@ -164,18 +176,27 @@ namespace SkyRoof
           nextCheck = samplesWritten + (long)SampleRate;
         }
 
-        int byteCount = block.SampleCount * sampleSize;
         bool isFirst = Captures.Count == 0;
         AddSegmentIfNeeded(block);
 
         // the recording is readable even if the program does not get to the end of it
         if (isFirst) SaveMetadata();
 
-        Stream.Write(block.Data, 0, byteCount);
+        var source = MemoryMarshal.Cast<byte, float>(block.Data)[..(2 * block.SampleCount)];
+        if (values.Length < source.Length) values = new short[source.Length];
+        for (int i = 0; i < source.Length; i++) values[i] = ToInt16(source[i]);
+
+        Stream.Write(MemoryMarshal.AsBytes(values.AsSpan(0, source.Length)));
         Interlocked.Add(ref samplesWritten, block.SampleCount);
-        Interlocked.Add(ref queuedBytes, -byteCount);
+        Interlocked.Add(ref queuedBytes, -source.Length * sizeof(float));
         ArrayPool<byte>.Shared.Return(block.Data);
       }
+    }
+
+    // 1.0 is the full scale of the SDR
+    private static short ToInt16(float value)
+    {
+      return (short)Math.Clamp(MathF.Round(value * 32768), short.MinValue, short.MaxValue);
     }
 
     // a new segment starts when the SDR is tuned to another frequency, and after the missing samples
@@ -203,12 +224,12 @@ namespace SkyRoof
       {
         ["global"] = new JObject
         {
-          ["core:datatype"] = "cf32_le",
+          ["core:datatype"] = "ci16_le",
           ["core:sample_rate"] = SampleRate,
-          ["core:version"] = "1.0.0",
+          ["core:version"] = "1.2.0",
           ["core:num_channels"] = 1,
           ["core:hw"] = Hardware,
-          ["core:recorder"] = Utils.GetVersionString(),
+          ["core:recorder"] = Utils.GetProductName(),
           ["core:description"] = Description,
         },
         ["captures"] = Captures,

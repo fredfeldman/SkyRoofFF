@@ -272,8 +272,13 @@ namespace SkyRoof
       {
         var info = ctx.Sdr.Info;
         string? satelliteName = ctx.SatelliteSelector.SelectedSatellite?.name;
-        string fileName = RecordingManager.BuildRecordingFileName(DateTime.Now, satelliteName, "raw", false);
-        var recorder = new RawSignalRecorder(Path.Combine(GetRecordingsPath(), fileName), info.SampleRate, info.Name, satelliteName ?? "");
+        string fileName = RawSignalRecorder.BuildFileName(DateTime.UtcNow, ctx.FrequencyControl.GetSdrRfCenter(), info.SampleRate);
+        string description = FormattableString.Invariant($"Made by {Utils.GetVersionString()}. {info.Name}, filter {info.HardwareBandwidth / 1e6:0.###} MHz");
+        if (ctx.Sdr.CanChangeGain) description += FormattableString.Invariant($", gain {info.Gain:0.#} dB");
+        if (satelliteName != null) description += $", satellite {satelliteName}";
+        string folder = ctx.Settings.Recorder.GetRawCaptureFolder();
+        Directory.CreateDirectory(folder);
+        var recorder = new RawSignalRecorder(Path.Combine(folder, fileName), info.SampleRate, info.Name, description);
         recorder.Finished += RawRecorder_Finished;
         rawRecorder = recorder;
         Log.Information($"Raw signal capture started: {recorder.BaseFileName}, {info.SampleRate} S/s");
