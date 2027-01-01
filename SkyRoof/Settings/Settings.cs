@@ -35,6 +35,9 @@ namespace SkyRoof
     public ReceptionLogSettings ReceptionLog { get; set; } = new();
 
     [TypeConverter(typeof(ExpandableObjectConverter))]
+    public RecorderSettings Recorder { get; set; } = new();
+
+    [TypeConverter(typeof(ExpandableObjectConverter))]
     public AnnouncerSettings Announcements { get; set; } = new();
 
 
