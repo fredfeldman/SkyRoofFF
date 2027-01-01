@@ -185,20 +185,23 @@ to receive when you stop transmitting.</p>
 </ul>
 <p>Restart the radio if it asks for it.</p>
 <h3 id="settings-in-skyroof">Settings in SkyRoof</h3>
+<p>Click on <strong>Tools / IC-9700 Setup</strong> in the main menu. Everything is in this window:</p>
 <ol>
-<li><p>Set <strong>Connection</strong> to <strong>IC-9700 network</strong> in the <strong>RX CAT</strong> and / or <strong>TX CAT</strong> section, and set <strong>Enabled</strong> to <strong>True</strong>.</p>
-</li>
-<li><p>Fill in the <strong>IC-9700 Network</strong> section, it is used for both RX and TX:</p>
-<ul>
-<li><strong>Address</strong> - the IP address or the host name of the radio;</li>
-<li><strong>Control Port</strong>, <strong>Serial Port</strong>, <strong>Audio Port</strong> - same as in the radio;</li>
-<li><strong>User Name</strong> and <strong>Password</strong> - same as in the radio. The password is not shown after you have entered it. It is
-encrypted for your Windows account, so it has to be entered again if you copy the settings to another computer.
-To delete it, use the <strong>Reset</strong> command in the right-click menu;</li>
-<li><strong>Receive Audio</strong> - play the audio received by the radio.</li>
-</ul>
-</li>
+<li>Select what the radio is used for: <strong>For receiving (RX CAT)</strong>, <strong>For transmitting (TX CAT)</strong> or both. If rigctld or
+skycatd was used before, the IC-9700 replaces it. Clear both check boxes to stop using the radio;</li>
+<li><strong>Play the audio of the radio</strong> - the audio received by the radio is played on the computer;</li>
+<li>enter the <strong>Address of the Radio</strong>, the IP address or the host name;</li>
+<li>enter the <strong>User Name</strong> and <strong>Password</strong>, same as in the radio. The password is not shown when you open the window again,
+leave the field empty to keep it. It is encrypted for your Windows account, so it has to be entered again if you copy
+the settings to another computer;</li>
+<li>change the <strong>Ports</strong> only if they are not the default ones in the radio;</li>
+<li>click on <strong>Test Connection</strong>. SkyRoof connects to the radio, shows its frequency and disconnects. Nothing is changed in the
+radio, and it does not transmit;</li>
+<li>click on <strong>OK</strong>. SkyRoof connects to the radio and starts controlling it.</li>
 </ol>
+<p>The same settings are available in the <strong>CAT Control</strong> section of the <a href="settings_window.html">Settings window</a>: <strong>Connection</strong> and
+<strong>Enabled</strong> in <strong>RX CAT</strong> and <strong>TX CAT</strong>, and the <strong>IC-9700 Network</strong> section. To delete the saved password, use the <strong>Reset</strong>
+command in the right-click menu there.</p>
 <h3 id="how-it-works">How It Works</h3>
 <ul>
 <li>If the radio is used for both RX and TX, SkyRoof turns the satellite mode on: the <strong>Main</strong> band is used for reception,
@@ -214,7 +217,7 @@ after that. If the network fails while you are transmitting, SkyRoof cannot tell
 connects again, so set the <strong>Time-Out Timer</strong> in the radio.</li>
 </ul>
 <h3 id="if-it-does-not-connect">If It Does Not Connect</h3>
-<p>Hover over the <strong>RX CAT</strong> or <strong>TX CAT</strong> label on the status bar to see the reason:</p>
+<p>Click on <strong>Test Connection</strong> in the <strong>IC-9700 Setup</strong> window, or hover over the <strong>RX CAT</strong> or <strong>TX CAT</strong> label on the status bar to see the reason:</p>
 <ul>
 <li><strong>No answer from the radio</strong> - check the address, the ports, the firewall and the <strong>Network Control</strong> setting in the radio;</li>
 <li><strong>The radio did not accept the user name or password</strong> - SkyRoof does not try again until you change the settings;</li>

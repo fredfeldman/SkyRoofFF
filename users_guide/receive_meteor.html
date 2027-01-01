@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Receive Meteor Pictures | SkyRoof FF </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Receive Meteor Pictures | SkyRoof FF ">
+      
+      
+      <link rel="icon" href="../images/SkyRoof.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/fredfeldman/SkyRoofFF/blob/master/docs/users_guide/receive_meteor.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/s_over_the_globe.svg" alt="  kyRoof FF">
+              kyRoof FF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="receive-meteor-pictures">Receive Meteor Pictures</h1>
+
+<p>The Russian weather satellites <strong>METEOR M2-3</strong> and <strong>METEOR M2-4</strong> send pictures of the Earth all the time, in the
+137 MHz band. The signal is called LRPT, Low Rate Picture Transmission. SkyRoof receives it with the SDR and shows
+the pictures in the <a href="telemetry_panel.html">Telemetry</a> panel while the satellite passes, no other program is needed.</p>
+<h2 id="what-you-need">What You Need</h2>
+<ul>
+<li>an SDR with a sampling rate of at least 180 kHz. The signal is 120 kHz wide;</li>
+<li>an antenna for 137 MHz. A V-dipole or a QFH antenna in an open place is enough. The signal has right-hand circular
+polarization.</li>
+</ul>
+<h2 id="receiving-a-pass">Receiving a Pass</h2>
+<ol>
+<li><p>Open the Telemetry panel from the <strong>View / Telemetry</strong> menu.</p>
+</li>
+<li><p>Select the satellite in the <a href="satellite_selector.html">Satellite Selector</a>, and its <strong>LRPT</strong> transmitter on
+137.900 or 137.100 MHz. The satellite uses only one of the frequencies, and this changes from time to time. The
+signal is easy to see on the <a href="waterfall_display.html">waterfall</a>: it looks like a wide band of noise with sharp edges.</p>
+</li>
+<li><p>Make sure that the SDR is running, and wait for the satellite. The pictures appear below the pass in the panel after
+the first data are received, and get longer until the end of the pass.</p>
+</li>
+</ol>
+<p>The satellites can also send at 80000 symbols per second. SkyRoof decodes only the rate of 72000. The database has a
+transmitter for each of the rates, it does not matter which of the two you select.</p>
+<h2 id="the-pictures">The Pictures</h2>
+<p>There is a picture for each channel of the scanner that the satellite sends, usually three of them:</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Wavelength, µm</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.5-0.7</td>
+<td>visible light</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.7-1.1</td>
+<td>near infrared, plants are bright</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.6-1.8</td>
+<td>short wave infrared, clouds are bright and snow is dark</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.5-4.1</td>
+<td>thermal infrared</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10.5-11.5</td>
+<td>thermal infrared</td>
+</tr>
+<tr>
+<td>6</td>
+<td>11.5-12.5</td>
+<td>thermal infrared</td>
+</tr>
+</tbody>
+</table>
+<p>If channels 1 and 2 are received, there is also a <strong>Color</strong> picture. It is made of channels 3, 2, 1, or 2, 2, 1 if there
+is no channel 3. The colors are not the natural ones.</p>
+<p>North is always up. If the satellite flies to the north, the picture is turned by 180° and grows from the bottom to the
+top. Black stripes are the parts of the picture that were lost because the signal was too weak. The pictures of the
+channels 1 to 3 are dark when there is no sun.</p>
+<p>The text next to the picture shows the signal to noise ratio, the frequency error and how many frames were damaged. The
+error correction needs a signal to noise ratio of about 5 dB.</p>
+<h2 id="saved-pictures">Saved Pictures</h2>
+<p>At the end of the pass all pictures are saved automatically as PNG files in the <strong>MeteorImages</strong> subfolder of the
+<a href="data_folder.html">data folder</a>, with a JSON file that holds the details of the reception. They are not saved if there are
+fewer than 48 lines.</p>
+<p>You can also right-click on the picture and select <strong>Save As...</strong>, <strong>Copy</strong> or <strong>Open in Viewer</strong>. The last command is
+available after the picture has been saved.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

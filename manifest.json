@@ -1546,6 +1546,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "users_guide/receive_meteor.md",
+      "output": {
+        ".html": {
+          "relative_path": "users_guide/receive_meteor.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "users_guide/receive_ssdv.md",
       "output": {
         ".html": {
