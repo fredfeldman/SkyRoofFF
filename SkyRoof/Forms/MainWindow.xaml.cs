@@ -690,6 +690,11 @@ namespace SkyRoof
       ctx.ReceptionLogPanel?.ApplySettings();
     }
 
+    private void Ic9700SetupMNU_Click(object sender, EventArgs e)
+    {
+      new Ic9700SetupDialog(ctx).ShowDialog();
+    }
+
     private void WebsiteMNU_Click(object sender, EventArgs e)
     {
       Process.Start(new ProcessStartInfo(Utils.HelpUrl) { UseShellExecute = true });

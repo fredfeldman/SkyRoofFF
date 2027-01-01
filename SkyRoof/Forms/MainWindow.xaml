@@ -43,6 +43,7 @@
       <MenuItem Header="_Tools">
         <MenuItem Header="_Satellites and Groups..." Click="EditGroupsMNU_Click" />
         <MenuItem Header="SD_R Devices..." Click="SdrDevicesMNU_Click" />
+        <MenuItem Header="_IC-9700 Setup..." Click="Ic9700SetupMNU_Click" />
         <MenuItem Header="S_ettings..." Click="SettingsMNU_Click" />
         <MenuItem Header="T_heme">
           <MenuItem x:Name="ThemeSystemMNU" Header="_System" Click="ThemeSystemMNU_Click" />

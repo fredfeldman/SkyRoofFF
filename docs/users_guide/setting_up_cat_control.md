@@ -109,15 +109,23 @@ Restart the radio if it asks for it.
 
 ### Settings in SkyRoof
 
-1. Set **Connection** to **IC-9700 network** in the **RX CAT** and / or **TX CAT** section, and set **Enabled** to **True**.
-2. Fill in the **IC-9700 Network** section, it is used for both RX and TX:
+Click on **Tools / IC-9700 Setup** in the main menu. Everything is in this window:
 
-    - **Address** - the IP address or the host name of the radio;
-    - **Control Port**, **Serial Port**, **Audio Port** - same as in the radio;
-    - **User Name** and **Password** - same as in the radio. The password is not shown after you have entered it. It is
-        encrypted for your Windows account, so it has to be entered again if you copy the settings to another computer.
-        To delete it, use the **Reset** command in the right-click menu;
-    - **Receive Audio** - play the audio received by the radio.
+1. Select what the radio is used for: **For receiving (RX CAT)**, **For transmitting (TX CAT)** or both. If rigctld or
+    skycatd was used before, the IC-9700 replaces it. Clear both check boxes to stop using the radio;
+2. **Play the audio of the radio** - the audio received by the radio is played on the computer;
+3. enter the **Address of the Radio**, the IP address or the host name;
+4. enter the **User Name** and **Password**, same as in the radio. The password is not shown when you open the window again,
+    leave the field empty to keep it. It is encrypted for your Windows account, so it has to be entered again if you copy
+    the settings to another computer;
+5. change the **Ports** only if they are not the default ones in the radio;
+6. click on **Test Connection**. SkyRoof connects to the radio, shows its frequency and disconnects. Nothing is changed in the
+    radio, and it does not transmit;
+7. click on **OK**. SkyRoof connects to the radio and starts controlling it.
+
+The same settings are available in the **CAT Control** section of the [Settings window](settings_window.md): **Connection** and
+**Enabled** in **RX CAT** and **TX CAT**, and the **IC-9700 Network** section. To delete the saved password, use the **Reset**
+command in the right-click menu there.
 
 ### How It Works
 
@@ -135,7 +143,7 @@ Restart the radio if it asks for it.
 
 ### If It Does Not Connect
 
-Hover over the **RX CAT** or **TX CAT** label on the status bar to see the reason:
+Click on **Test Connection** in the **IC-9700 Setup** window, or hover over the **RX CAT** or **TX CAT** label on the status bar to see the reason:
 
 - **No answer from the radio** - check the address, the ports, the firewall and the **Network Control** setting in the radio;
 - **The radio did not accept the user name or password** - SkyRoof does not try again until you change the settings;

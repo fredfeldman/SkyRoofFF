@@ -1,0 +1,41 @@
+<local:DialogWindow x:Class="SkyRoof.Ic9700SetupDialog" x:ClassModifier="internal"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="urn:uilibrary:wpf"
+                    xmlns:local="clr-namespace:SkyRoof"
+                    Title="IC-9700 Setup" Width="400" SizeToContent="Height" ResizeMode="NoResize"
+                    FocusManager.FocusedElement="{Binding ElementName=HostTextBox}">
+  <DockPanel Margin="16,8,16,16">
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0" LastChildFill="False">
+      <Button x:Name="TestBtn" Width="125" Padding="0" Content="_Test Connection" Click="TestBtn_Click" />
+      <Button DockPanel.Dock="Right" Style="{StaticResource Dialog.Button}" Margin="8,0,0,0" Content="Cancel" IsCancel="True" />
+      <Button DockPanel.Dock="Right" x:Name="OkBtn" Style="{StaticResource Dialog.DefaultButton}" Content="OK" Click="OkBtn_Click" />
+    </DockPanel>
+
+    <!-- three lines of text fit here -->
+    <TextBlock DockPanel.Dock="Bottom" x:Name="StatusLabel" Margin="0,12,0,0" Height="50" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+               AutomationProperties.LiveSetting="Polite" />
+
+    <StackPanel x:Name="Fields">
+      <TextBlock Text="Use the IC-9700 via the network" FontWeight="SemiBold" Margin="0,0,0,6" />
+      <CheckBox x:Name="RxCheckBox" Content="For _receiving (RX CAT)" Click="CheckBox_Click" />
+      <CheckBox x:Name="AudioCheckBox" Margin="24,6,0,0" Content="_Play the audio of the radio" />
+      <CheckBox x:Name="TxCheckBox" Margin="0,6,0,0" Content="For trans_mitting (TX CAT)" Click="CheckBox_Click" />
+
+      <TextBox x:Name="HostTextBox" Margin="0,14,0,0" ui:Field.Label="Address of the Radio" ui:Field.Placeholder="192.168.1.50" />
+      <TextBox x:Name="UserTextBox" Margin="0,10,0,0" ui:Field.Label="User Name" />
+      <PasswordBox x:Name="PasswordTextBox" Margin="0,10,0,0" Padding="7,3" ui:Field.Label="Password" />
+
+      <Expander x:Name="PortsExpander" Margin="0,10,0,0" Header="Ports (UDP)">
+        <UniformGrid Rows="1" Margin="0,6,0,0">
+          <TextBox x:Name="ControlPortTextBox" MaxLength="5" ui:Field.Label="Control" />
+          <TextBox x:Name="CivPortTextBox" Margin="8,0,0,0" MaxLength="5" ui:Field.Label="Serial" />
+          <TextBox x:Name="AudioPortTextBox" Margin="8,0,0,0" MaxLength="5" ui:Field.Label="Audio" />
+        </UniformGrid>
+      </Expander>
+
+      <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Ui.Brush.TextSecondary}"
+                 Text="In the radio, open MENU / SET / Network. Set Network Control to ON, and enter the user name and password in Network User1." />
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindow>

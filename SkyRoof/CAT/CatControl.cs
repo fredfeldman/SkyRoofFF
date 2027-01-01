@@ -10,6 +10,9 @@
     // the network connection to the IC-9700, null if it is not used
     private IcomLink? IcomLink;
 
+    // the setup dialog is testing the connection to the IC-9700
+    private bool IsNetworkSuspended;
+
     // the audio from the radio is available
     public bool HasRadioAudio => IcomLink?.HasAudio == true;
 
@@ -22,8 +25,8 @@
     {
       var link = ctx.FrequencyControl.RadioLink;
       bool crossband = link.IsCrossBand;
-      bool wantRx = ctx.Settings.Cat.RxCat.Enabled;
-      bool wantTx = ctx.Settings.Cat.TxCat.Enabled && link.HasUplink;
+      bool wantRx = IsWanted(ctx.Settings.Cat.RxCat);
+      bool wantTx = IsWanted(ctx.Settings.Cat.TxCat) && link.HasUplink;
       bool wantShare = wantTx && wantRx && IsSameEngine(ctx.Settings.Cat.TxCat, ctx.Settings.Cat.RxCat);
       bool rxAlsoTx = wantShare; // wantShare already implies wantTx
 
@@ -52,6 +55,20 @@
       IcomLink = null;
     }
 
+    // disconnect from the IC-9700 until ResumeNetwork is called
+    internal void SuspendNetwork()
+    {
+      IsNetworkSuspended = true;
+      CloseNetwork();
+      ctx.MainWindow.ShowCatStatus();
+    }
+
+    internal void ResumeNetwork()
+    {
+      IsNetworkSuspended = false;
+      if (IsNetwork(ctx.Settings.Cat.RxCat) || IsNetwork(ctx.Settings.Cat.TxCat)) ApplySettings();
+    }
+
     private void Shutdown()
     {
       DestroyAllEngines();
@@ -60,6 +77,8 @@
     }
 
     private static bool IsNetwork(CatRadioSettings settings) => settings.Enabled && settings.Connection == CatConnection.Ic9700Network;
+
+    private bool IsWanted(CatRadioSettings settings) => settings.Enabled && !(IsNetworkSuspended && IsNetwork(settings));
 
     private void CreateIcomLink()
     {
