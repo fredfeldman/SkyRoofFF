@@ -22,6 +22,25 @@ Click **Record** again to stop.
 The waveform display shows the recorded signal growing from the left. The full 30-minute buffer width is
 always shown during recording, so the waveform expands to fill it as the recording progresses.
 
+## Raw Capture
+
+Click **Raw Capture** to save everything that the SDR receives, in its full bandwidth and before any processing.
+Click the button again to stop. The button is red while the capture is running, and the status bar shows
+its duration and file size. Raw capture is independent of the **Record** button, both may be used at the same time.
+
+The data are written directly to the **Recordings** subfolder of the [data folder](data_folder.md), in the
+[SigMF](https://sigmf.org/) format. Each capture consists of two files:
+
+- **.sigmf-data** — the I/Q samples, as pairs of 32-bit floating point numbers;
+- **.sigmf-meta** — the sampling rate, center frequency and start time. If the SDR is re-tuned during the capture,
+  the new frequency is recorded as well.
+
+The files are large: at 4 MS/s, one minute takes about 2 GB. The capture stops by itself when less than 2 GB is left
+on the disk, or when the SDR is stopped. If the disk is too slow for the sampling rate, the status bar shows that
+some data were lost.
+
+The **Load** and **Play Back** buttons do not open these files, use an SDR program that supports SigMF.
+
 ## Event Markers
 
 While recording is active, the panel automatically tracks changes in the selected satellite, transmitter,
