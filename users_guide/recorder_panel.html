@@ -108,6 +108,23 @@ Click <strong>Record</strong> again to stop.</p>
 <p><img src="../images/recorder_recording.png" alt="Recording in progress"></p>
 <p>The waveform display shows the recorded signal growing from the left. The full 30-minute buffer width is
 always shown during recording, so the waveform expands to fill it as the recording progresses.</p>
+<h2 id="raw-capture">Raw Capture</h2>
+<p>Click <strong>Raw Capture</strong> to save everything that the SDR receives, in its full bandwidth and before any processing.
+Click the button again to stop. The button is red while the capture is running, and the status bar shows
+its duration and file size. Raw capture is independent of the <strong>Record</strong> button, both may be used at the same time.</p>
+<p>The data are written directly to the <strong>C:\Captures</strong> folder, in the <a href="https://sigmf.org/">SigMF</a> format. To use another
+folder, change <strong>Raw Capture Folder</strong> in the <strong>Recorder</strong> section of the <a href="settings_window.html">Settings</a> window.</p>
+<p>The file name includes the UTC time, center frequency and sampling rate, e.g. <strong>2027-01-01_173629_137.737MHz_4MSps</strong>.
+Each capture consists of two files:</p>
+<ul>
+<li><strong>.sigmf-data</strong> — the I/Q samples, as pairs of 16-bit integers;</li>
+<li><strong>.sigmf-meta</strong> — the sampling rate, center frequency and start time. If the SDR is re-tuned during the capture,
+the new frequency is recorded as well.</li>
+</ul>
+<p>The files are large: at 4 MS/s, one minute takes about 1 GB. The capture stops by itself when less than 2 GB is left
+on the disk, or when the SDR is stopped. If the disk is too slow for the sampling rate, the status bar shows that
+some data were lost.</p>
+<p>The <strong>Load</strong> and <strong>Play Back</strong> buttons do not open these files, use an SDR program that supports SigMF.</p>
 <h2 id="event-markers">Event Markers</h2>
 <p>While recording is active, the panel automatically tracks changes in the selected satellite, transmitter,
 and mode, as well as QSOs saved in the <a href="qso_entry_panel.html">QSO Entry</a> panel. These events appear as
