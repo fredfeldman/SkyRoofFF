@@ -34,6 +34,10 @@ namespace SkyRoof
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public ReceptionLogSettings ReceptionLog { get; set; } = new();
 
+    [DisplayName("Signal Monitor")]
+    [TypeConverter(typeof(ExpandableObjectConverter))]
+    public SignalMonitorSettings SignalMonitor { get; set; } = new();
+
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public RecorderSettings Recorder { get; set; } = new();
 

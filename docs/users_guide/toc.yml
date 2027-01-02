@@ -91,6 +91,8 @@ items:
       href: auto_selection_panel.md
     - name: Reception Log
       href: reception_log_panel.md
+    - name: Signal Monitor
+      href: signal_monitor_panel.md
   - name: How To
     items:
     - name: Decode Telemetry from PEARL-1C

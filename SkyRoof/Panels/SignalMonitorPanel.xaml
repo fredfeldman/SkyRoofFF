@@ -1,0 +1,41 @@
+<local:WpfPanel x:Class="SkyRoof.SignalMonitorPanel"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:local="clr-namespace:SkyRoof">
+  <local:WpfPanel.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/SkyRoofFF;component/UiLibrary/PanelStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </local:WpfPanel.Resources>
+
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="6,4">
+      <Button x:Name="ClearBtn" DockPanel.Dock="Right" Content="Clear" MinWidth="60" Margin="8,0,0,0" Click="ClearBtn_Click"
+              ToolTip="Delete all signals from the list" />
+      <Button x:Name="TuneBtn" DockPanel.Dock="Right" Content="Tune SDR" MinWidth="75" Margin="8,0,0,0" Click="TuneBtn_Click"
+              ToolTipService.ShowOnDisabled="True"
+              ToolTip="Tune the receiver to 137.5 MHz in the Terrestrial mode. The selected satellite is no longer tracked" />
+      <CheckBox x:Name="EnabledCheckBox" Content="_Monitor 137 - 138 MHz" VerticalAlignment="Center" Click="EnabledCheckBox_Click"
+                ToolTip="Look for signals all the time, even if this panel is closed" />
+      <TextBlock x:Name="StatusText" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+
+    <local:PanelTable x:Name="Table" RowStyle="{StaticResource Panel.Table.Row}" CellStyle="{StaticResource Panel.Table.Cell}"
+                      ColumnHeaderStyle="{StaticResource Panel.Table.Header}" AutomationProperties.Name="Detected signals">
+      <local:PanelTable.Columns>
+        <DataGridTextColumn Header="MHz" Width="80" Binding="{Binding Frequency}" ElementStyle="{StaticResource Panel.Table.Number}" />
+        <DataGridTextColumn Header="Level" Width="60" Binding="{Binding Level}" ElementStyle="{StaticResource Panel.Table.Number}" />
+        <DataGridTextColumn Header="Width" Width="75" Binding="{Binding Bandwidth}" ElementStyle="{StaticResource Panel.Table.Number}" />
+        <DataGridTextColumn Header="Start" Width="75" Binding="{Binding Start}" ElementStyle="{StaticResource Panel.Table.Text}" />
+        <DataGridTextColumn Header="Duration" Width="70" Binding="{Binding Duration}" ElementStyle="{StaticResource Panel.Table.Number}" />
+        <DataGridTextColumn Header="Now" Width="50" Binding="{Binding Active}" ElementStyle="{StaticResource Panel.Table.Text}" />
+        <DataGridTextColumn Header="Hz/s" Width="55" Binding="{Binding Rate}" ElementStyle="{StaticResource Panel.Table.Number}" />
+        <DataGridTextColumn Header="Shift, Hz" Width="70" Binding="{Binding Change}" ElementStyle="{StaticResource Panel.Table.Number}" />
+        <DataGridTextColumn Header="Doppler" Width="85" Binding="{Binding Motion}" ElementStyle="{StaticResource Panel.Table.Text}" />
+        <DataGridTextColumn Header="Signal" Width="260" Binding="{Binding Source}" ElementStyle="{StaticResource Panel.Table.Text}" />
+      </local:PanelTable.Columns>
+    </local:PanelTable>
+  </DockPanel>
+</local:WpfPanel>

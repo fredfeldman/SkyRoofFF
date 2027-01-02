@@ -27,9 +27,14 @@ and select a color palette:
 
 ![Waterfall Sliders](../images/waterfall_sliders.png)
 
+Other panels can share the center of the window with the waterfall, as tabs or above and below it, see
+[Panels in the Center](configuring_window_layout.md#panels-in-the-center). The waterfall keeps running while another tab
+is in front of it.
+
 ## See Also
 
 - [Frequency Scale](frequency_scale.md)
+- [Panels in the Center](configuring_window_layout.md#panels-in-the-center)
 - [Doppler Tracking](doppler_tracking.md)
 
 ## Waterfall Display Characteristics

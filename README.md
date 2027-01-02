@@ -37,8 +37,8 @@ The website, the discussion group and the installers of the original project do 
 
 - the whole user interface is converted from Windows Forms to WPF, with the controls and the dark and light
   themes of [UILibrary](https://github.com/fredfeldman/UILibrary), see [the migration notes](docs/wpf-migration.md);
-- the waterfall is in the center of the window, it can be hidden but no longer floats. The side panels can be collapsed
-  to the edge of the window;
+- the waterfall is a panel in the center of the window. Other panels can be docked there too, as tabs or above and
+  below the waterfall. The side panels can be collapsed to the edge of the window;
 - the window layout is saved in a new setting. The panels that were open in the original version are opened again,
   but their positions are not kept;
 - easier keyboard entry in the QSO Entry panel: Enter saves the QSO, and the focus returns to the callsign;
@@ -63,7 +63,9 @@ The website, the discussion group and the installers of the original project do 
 - [signals that are not in the database](docs/users_guide/satellite_transmitters_panel.md#signals-that-are-not-in-the-database)
   can be added to a satellite, then they are tracked and decoded like the others;
 - [reception log](docs/users_guide/reception_log_panel.md): when and which satellites were received, separate from
-  the QSO log.
+  the QSO log;
+- [signal monitor](docs/users_guide/signal_monitor_panel.md): finds all signals between 137 and 138 MHz, and tells by
+  the Doppler shift and the database what they are.
 
 **Fixes**
 
