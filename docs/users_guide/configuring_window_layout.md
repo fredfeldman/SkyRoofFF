@@ -68,6 +68,23 @@ You can switch between these panels by clicking on their respective tabs.
 
 ![Dock](../images/dock_8.png)
 
+## Panels in the Center
+
+The [waterfall](waterfall_display.md) is a panel in the center of the window. You can put other panels there as well.
+Drag a panel over the waterfall, three icons appear in the middle of it:
+
+- drop the panel on the **center** icon, or anywhere else on the waterfall, to make it a tab next to the waterfall;
+- drop it on the **upper** or **lower** icon to split the area. The panel is then above or below the waterfall, and the
+  border between them can be dragged to change their heights.
+
+The icons at the edges of the window dock the panel at that side of the window, as before.
+
+The waterfall itself can be moved, floated or closed in the same way. If nothing is left in the center, the first panel
+dropped there fills it. The panels in the center cannot be switched to the auto-hide mode, because they are not at
+an edge.
+
+The command **View / Reset Window Layout** puts the waterfall back in the center and the other panels around it.
+
 ## Theme
 
 Click on **Tools / Theme** in the main menu to select the color theme. **System** follows the

@@ -1011,8 +1011,7 @@ namespace SkyRoof
     //                                     docking
     //----------------------------------------------------------------------------------------------
     private readonly List<PanelPane> Panes = new();
-    private PanelSlot WaterfallSlot = null!;
-    private WpfMenuItem WaterfallMNU = null!;
+    private PanelPane WaterfallPane => Panes.First(p => p.PaneId == "WaterfallPanel");
 
     private void CreatePanes()
     {
@@ -1020,12 +1019,7 @@ namespace SkyRoof
       AddPane("SatelliteDetailsPanel", "Satellite Details", "Satellite _Details", 356, 584, () => new SatelliteDetailsPanel(ctx));
       AddPane("TransmittersPanel", "Satellite Transmitters", "Satellite _Transmitters", 471, 348, () => new TransmittersPanel(ctx));
       AddPane("PassesPanel", "Satellite Passes", "Satellite _Passes", 434, 584, () => new PassesPanel(ctx));
-
-      // the waterfall is not a pane, it is always in the center
-      WaterfallSlot = new(WaterfallPlace, () => new WaterfallPanel(ctx));
-      WaterfallSlot.Closed += (s, e) => WaterfallMNU.IsChecked = false;
-      WaterfallMNU = AddViewMenuItem("Wideband _Waterfall", () => ShowWaterfall(WaterfallSlot.Panel == null));
-
+      AddPane("WaterfallPanel", "Wideband Waterfall", "Wideband _Waterfall", 800, 500, () => new WaterfallPanel(ctx));
       AddPane("TimelinePanel", "Timeline", "T_imeline", 966, 185, () => new TimelinePanel(ctx));
       AddPane("SkyViewPanel", "Sky View", "_Sky View", 314, 295, () => new SkyViewPanel(ctx));
       AddPane("EarthViewPanel", "Earth View", "_Earth View", 400, 379, () => new EarthViewPanel(ctx));
@@ -1041,7 +1035,8 @@ namespace SkyRoof
     private void AddPane(string id, string title, string menuText, int width, int height, Func<WpfPanel> createPanel)
     {
       var pane = new PanelPane(id, title, menuText, new Size(width, height), createPanel);
-      if (id != "TimelinePanel") pane.TabWith = "TimelinePanel";
+      if (id == "WaterfallPanel") pane.DefaultSide = DockSide.Center;
+      else if (id != "TimelinePanel") pane.TabWith = "TimelinePanel";
       Panes.Add(pane);
       DockHost.Panes.Add(pane);
 
@@ -1086,16 +1081,10 @@ namespace SkyRoof
       return Panes.Any(p => p.Slot.Panel == panel && p.State == DockPaneState.Floating);
     }
 
-    private void ShowWaterfall(bool visible)
-    {
-      if (visible) WaterfallSlot.Open(); else WaterfallSlot.Close();
-      WaterfallMNU.IsChecked = visible;
-    }
-
     private void StoreDockingLayout()
     {
       ctx.Settings.Ui.DockLayout = DockHost.SaveLayout();
-      ctx.Settings.Ui.WaterfallVisible = WaterfallSlot.Panel != null;
+      ctx.Settings.Ui.WaterfallVisible = WaterfallPane.IsOpen;
     }
 
     private void RestoreDockingLayout()
@@ -1111,6 +1100,9 @@ namespace SkyRoof
         try
         {
           DockHost.LoadLayout(sett.DockLayout);
+
+          // in the layouts of the earlier versions the waterfall was not a pane. It goes to the center then
+          if (!sett.DockLayout.Contains($"\"{WaterfallPane.PaneId}\"")) WaterfallPane.IsOpen = sett.WaterfallVisible;
         }
         catch (InvalidDataException ex)
         {
@@ -1119,7 +1111,6 @@ namespace SkyRoof
         }
 
       SyncPanels();
-      ShowWaterfall(sett.WaterfallVisible);
     }
 
     // SkyRoof with the Windows Forms main window saved its layout in another format. The places of the
@@ -1130,7 +1121,6 @@ namespace SkyRoof
       if (openPanels == null) return;
 
       foreach (var pane in Panes) pane.IsOpen = openPanels.Contains(pane.PaneId!);
-      ctx.Settings.Ui.WaterfallVisible = openPanels.Contains("WaterfallPanel");
     }
 
     private void ResetDockingLayout()
@@ -1138,11 +1128,13 @@ namespace SkyRoof
       ctx.Settings.Ui.PlacedPanels.Clear();
       DockHost.LoadLayout(UiSettings.DefaultDockLayout);
       SyncPanels();
-      ShowWaterfall(true);
     }
 
     private void SyncPanels()
     {
+      // it always has a place in the center, even if it was never open
+      ctx.Settings.Ui.PlacedPanels.Add(WaterfallPane.PaneId!);
+
       foreach (var pane in Panes)
       {
         if (pane.IsOpen) ctx.Settings.Ui.PlacedPanels.Add(pane.PaneId!);
