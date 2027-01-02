@@ -54,6 +54,7 @@ The main features of SkyRoof are:
 - QSO logging with ADIF export, and a QSO Scheduler;
 - signals that are not in the database can be added to a satellite, then they are tracked and decoded like the others;
 - reception log that shows when and which satellites were received;
+- monitor of all signals between 137 and 138 MHz, tells the satellites from the local signals by the Doppler shift;
 - audio recording of satellite passes;
 - CAT control of an external transceiver;
 - antenna rotator control.

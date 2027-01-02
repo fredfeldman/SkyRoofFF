@@ -57,6 +57,7 @@ Please report problems with SkyRoof FF [here](https://github.com/fredfeldman/Sky
 - [Telemetry](telemetry_panel.md)
 - [Auto Selection](auto_selection_panel.md)
 - [Reception Log](reception_log_panel.md)
+- [Signal Monitor](signal_monitor_panel.md)
 
 ## How To
 

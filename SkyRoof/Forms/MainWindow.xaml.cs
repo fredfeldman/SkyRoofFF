@@ -81,6 +81,7 @@ namespace SkyRoof
       ctx.LoggerInterface = new(ctx);
       ctx.ReceptionMonitor = new(ctx);
       ctx.ReceptionMonitor.Log.Load();
+      ctx.SignalMonitor = new(ctx);
 
       timer.Interval = TimeSpan.FromMilliseconds(1000 / TICKS_PER_SECOND);
       timer.Tick += timer_Tick;
@@ -166,6 +167,7 @@ namespace SkyRoof
 
       // dispose sdr and dsp
       ctx.Sdr?.Dispose();
+      ctx.SignalMonitor.StopScanner();
       ctx.Slicer?.Dispose();
       ctx.SpeakerSoundcard.Dispose();
       ctx.RadioAudio.Dispose();
@@ -287,6 +289,7 @@ namespace SkyRoof
       lock (WidebandAnalyzerLock) WidebandSpectrumAnalyzer?.StartProcessing(e);
       ctx.Slicer?.StartProcessing(e);
       ctx.TelemetryPanel?.ProcessWidebandSamples(e);
+      ctx.SignalMonitor.ProcessSamples(e);
     }
 
     internal void ConfigureWaterfall()
@@ -693,6 +696,8 @@ namespace SkyRoof
     {
       new SettingsDialog(ctx).ShowDialog();
       ctx.ReceptionLogPanel?.ApplySettings();
+      ctx.SignalMonitor.Tick();
+      ctx.SignalMonitorPanel?.UpdateStatus();
     }
 
     private void Ic9700SetupMNU_Click(object sender, EventArgs e)
@@ -1036,6 +1041,7 @@ namespace SkyRoof
       AddPane("TelemetryPanel", "Telemetry", "Te_lemetry", 669, 572, () => new TelemetryPanel(ctx));
       AddPane("AutoSelectionPanel", "Auto Selection", "_Auto Selection", 600, 60, () => new AutoSelectionPanel(ctx));
       AddPane("ReceptionLogPanel", "Reception Log", "Reception L_og", 900, 300, () => new ReceptionLogPanel(ctx));
+      AddPane("SignalMonitorPanel", "Signal Monitor", "Signal _Monitor", 960, 300, () => new SignalMonitorPanel(ctx));
     }
 
     private void AddPane(string id, string title, string menuText, int width, int height, Func<WpfPanel> createPanel)
@@ -1200,6 +1206,8 @@ namespace SkyRoof
       RotatorWidget.Advance();
       ctx.QsoEntryPanel?.SetUtc();
       ctx.TelemetryPanel?.UpdateTxStatus();
+      ctx.SignalMonitor.Tick();
+      ctx.SignalMonitorPanel?.UpdateStatus();
 
       ShowCpuUsage();
     }
@@ -1236,6 +1244,7 @@ namespace SkyRoof
       ctx.TimelinePanel?.RefreshTimes();
       ctx.QsoSchedulerPanel?.RefreshTimes();
       ctx.ReceptionLogPanel?.RefreshTimes();
+      ctx.SignalMonitorPanel?.RefreshTimes();
       ctx.SkyViewPanel?.Refresh();
     }
 

@@ -63,7 +63,9 @@ The website, the discussion group and the installers of the original project do 
 - [signals that are not in the database](docs/users_guide/satellite_transmitters_panel.md#signals-that-are-not-in-the-database)
   can be added to a satellite, then they are tracked and decoded like the others;
 - [reception log](docs/users_guide/reception_log_panel.md): when and which satellites were received, separate from
-  the QSO log.
+  the QSO log;
+- [signal monitor](docs/users_guide/signal_monitor_panel.md): finds all signals between 137 and 138 MHz, and tells by
+  the Doppler shift and the database what they are.
 
 **Fixes**
 
