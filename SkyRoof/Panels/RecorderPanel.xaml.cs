@@ -25,8 +25,6 @@ namespace SkyRoof
     private MultimediaTimer.Timer? playbackTimer;
     private RecordingManager recordingManager = null!;
     private DateTime RecordingStart;
-    private readonly DispatcherTimer rawCaptureTimer = new();
-    private volatile RawSignalRecorder? rawRecorder;
 
     public RecordingEvents RecordingEvents => recordingManager.RecordingEvents;
     internal bool isPlayingBack => recordingManager?.IsPlayingBack == true;
@@ -50,9 +48,6 @@ namespace SkyRoof
       recordingTimer.Interval = TimeSpan.FromSeconds(1);
       recordingTimer.Tick += RecordingTimer_Tick;
 
-      rawCaptureTimer.Interval = TimeSpan.FromSeconds(1);
-      rawCaptureTimer.Tick += (s, e) => ShowRawCaptureStatus();
-
       playbackUiTimer.Interval = TimeSpan.FromMilliseconds(PLAYBACK_UI_INTERVAL_MS);
       playbackUiTimer.Tick += PlaybackUiTimer_Tick;
 
@@ -72,7 +67,6 @@ namespace SkyRoof
       // Stop recording if active
       if (recordingManager.IsRecording) StopRecording();
       if (recordingManager.IsPlayingBack) StopPlayback();
-      CloseRawCapture();
 
       // Dispose timer
       recordingTimer.Stop();
@@ -252,114 +246,6 @@ namespace SkyRoof
 
 
     //----------------------------------------------------------------------------------------------
-    //                                        raw capture
-    //----------------------------------------------------------------------------------------------
-    private void RawCaptureBtn_Click(object sender, RoutedEventArgs e)
-    {
-      if (rawRecorder == null) StartRawCapture();
-      else StopRawCapture();
-    }
-
-    private void StartRawCapture()
-    {
-      if (ctx.Sdr == null || !ctx.Sdr.IsRunning())
-      {
-        StatusLabel.Text = "Raw capture: the SDR is not running";
-        return;
-      }
-
-      try
-      {
-        var info = ctx.Sdr.Info;
-        string? satelliteName = ctx.SatelliteSelector.SelectedSatellite?.name;
-        string fileName = RawSignalRecorder.BuildFileName(DateTime.UtcNow, ctx.FrequencyControl.GetSdrRfCenter(), info.SampleRate);
-        string description = FormattableString.Invariant($"Made by {Utils.GetVersionString()}. {info.Name}, filter {info.HardwareBandwidth / 1e6:0.###} MHz");
-        if (ctx.Sdr.CanChangeGain) description += FormattableString.Invariant($", gain {info.Gain:0.#} dB");
-        if (satelliteName != null) description += $", satellite {satelliteName}";
-        string folder = ctx.Settings.Recorder.GetRawCaptureFolder();
-        Directory.CreateDirectory(folder);
-        var recorder = new RawSignalRecorder(Path.Combine(folder, fileName), info.SampleRate, info.Name, description);
-        recorder.Finished += RawRecorder_Finished;
-        rawRecorder = recorder;
-        Log.Information($"Raw signal capture started: {recorder.BaseFileName}, {info.SampleRate} S/s");
-      }
-      catch (Exception ex)
-      {
-        MessageBox.Show($"Error starting raw capture: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        Log.Error(ex, "Error starting raw signal capture");
-        return;
-      }
-
-      SetActive(RawCaptureBtn, Brushes.LightCoral);
-      RawCaptureLabel.Visibility = Visibility.Visible;
-      ShowRawCaptureStatus();
-      rawCaptureTimer.Start();
-    }
-
-    // also called when the SDR is stopped, it may come back with another sampling rate
-    internal void StopRawCapture()
-    {
-      if (rawRecorder == null) return;
-
-      // enabled again when all data are in the file
-      RawCaptureBtn.IsEnabled = false;
-      rawRecorder.Stop();
-    }
-
-    // called in the writer thread
-    private void RawRecorder_Finished(object? sender, EventArgs e)
-    {
-      Dispatcher.BeginInvoke(() => EndRawCapture((RawSignalRecorder)sender!));
-    }
-
-    private void EndRawCapture(RawSignalRecorder recorder)
-    {
-      // the panel was closed
-      if (recorder != rawRecorder) return;
-
-      rawRecorder = null;
-      rawCaptureTimer.Stop();
-      recorder.Dispose();
-
-      SetActive(RawCaptureBtn, null);
-      RawCaptureBtn.IsEnabled = true;
-      RawCaptureLabel.Visibility = Visibility.Collapsed;
-      StatusLabel.Text = recorder.Error == null
-        ? $"Saved {Path.GetFileName(recorder.BaseFileName)}{RawSignalRecorder.DATA_EXTENSION}"
-        : $"Raw capture stopped: {recorder.Error}";
-
-      LogRawCapture(recorder);
-    }
-
-    // waits until the data are saved
-    private void CloseRawCapture()
-    {
-      rawCaptureTimer.Stop();
-      if (rawRecorder is not { } recorder) return;
-
-      rawRecorder = null;
-      recorder.Dispose();
-      LogRawCapture(recorder);
-    }
-
-    private static void LogRawCapture(RawSignalRecorder recorder)
-    {
-      Log.Information($"Raw signal capture ended: {recorder.SamplesWritten} samples saved, {recorder.SamplesDropped} dropped");
-    }
-
-    private void ShowRawCaptureStatus()
-    {
-      if (rawRecorder is not { } recorder) return;
-
-      string text = $"Raw {recorder.Duration:hh\\:mm\\:ss}  {recorder.BytesWritten / 1e9:F2} GB";
-      if (recorder.SamplesDropped > 0) text += "  disk too slow, data lost";
-      RawCaptureLabel.Text = text;
-    }
-
-
-
-
-    //----------------------------------------------------------------------------------------------
     //                                        play back
     //----------------------------------------------------------------------------------------------
     private void StartPlayback()
@@ -440,12 +326,6 @@ namespace SkyRoof
     //----------------------------------------------------------------------------------------------
     //                                        data in
     //----------------------------------------------------------------------------------------------
-    // all samples from the SDR, before any processing
-    internal void AddRawSamples(DataEventArgs<Complex32> e)
-    {
-      rawRecorder?.AddSamples(e, ctx.FrequencyControl.GetSdrRfCenter());
-    }
-
     internal void AddIqSamples(DataEventArgs<Complex32> e)
     {
       if (!recordingManager.AddIqSamples(e)) return;

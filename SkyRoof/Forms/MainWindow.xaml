@@ -4,6 +4,9 @@
              xmlns:ui="urn:uilibrary:wpf"
              xmlns:local="clr-namespace:SkyRoof"
              Title="SkyRoof FF" Icon="/SkyRoofFF;component/SkyRoof.ico" Width="1400" Height="860" WindowStartupLocation="Manual">
+  <ui:UiWindow.TitleBarContent>
+    <local:RecordIqWidget x:Name="RecordIqWidget" />
+  </ui:UiWindow.TitleBarContent>
   <ui:UiWindow.Resources>
     <Style TargetType="local:StatusLamp">
       <Setter Property="Cursor" Value="Hand" />

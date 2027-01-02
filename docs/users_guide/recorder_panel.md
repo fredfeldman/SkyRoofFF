@@ -22,27 +22,31 @@ Click **Record** again to stop.
 The waveform display shows the recorded signal growing from the left. The full 30-minute buffer width is
 always shown during recording, so the waveform expands to fill it as the recording progresses.
 
-## Raw Capture
+## Recording the Full Bandwidth
 
-Click **Raw Capture** to save everything that the SDR receives, in its full bandwidth and before any processing.
-Click the button again to stop. The button is red while the capture is running, and the status bar shows
-its duration and file size. Raw capture is independent of the **Record** button, both may be used at the same time.
+The Recorder panel saves only the signal that is tuned in. To save everything that the SDR receives, in its full bandwidth
+and before any processing, click the **Record I/Q** button on the **title bar** of the main window. The Recorder panel does
+not have to be open. While the recording is running, the duration and the file size are shown next to the button. Click the
+button again to stop.
 
-The data are written directly to the **C:\Captures** folder, in the [SigMF](https://sigmf.org/) format. To use another
-folder, change **Raw Capture Folder** in the **Recorder** section of the [Settings](settings_window.md) window.
+This recording is independent of the **Record** button of the Recorder panel, both may be used at the same time.
+
+The data are written directly to the **C:\Captures** folder, in the [SigMF](https://sigmf.org/) format. To open the folder,
+right-click on the button and select **Open Captures Folder**. To use another folder, change **I/Q Captures Folder** in the
+**Recorder** section of the [Settings](settings_window.md) window.
 
 The file name includes the UTC time, center frequency and sampling rate, e.g. **2027-01-01_173629_137.737MHz_4MSps**.
-Each capture consists of two files:
+Each recording consists of two files:
 
 - **.sigmf-data** — the I/Q samples, as pairs of 16-bit integers;
-- **.sigmf-meta** — the sampling rate, center frequency and start time. If the SDR is re-tuned during the capture,
+- **.sigmf-meta** — the sampling rate, center frequency and start time. If the SDR is re-tuned during the recording,
   the new frequency is recorded as well.
 
-The files are large: at 4 MS/s, one minute takes about 1 GB. The capture stops by itself when less than 2 GB is left
-on the disk, or when the SDR is stopped. If the disk is too slow for the sampling rate, the status bar shows that
-some data were lost.
+The files are large: at 4 MS/s, one minute takes about 1 GB. The recording stops by itself when less than 2 GB is left
+on the disk, or when the SDR is stopped. If the disk is too slow for the sampling rate, the text next to the
+button shows that some data were lost.
 
-The **Load** and **Play Back** buttons do not open these files, use an SDR program that supports SigMF.
+The **Load** and **Play Back** buttons of the Recorder panel do not open these files, use an SDR program that supports SigMF.
 
 ## Event Markers
 
