@@ -85,14 +85,13 @@ this file tells what changed in each of them.</p>
 <h2 id="stage-1-main-window-done">Stage 1: main window (done)</h2>
 <ul>
 <li><code>Forms/MainWindow.xaml</code> replaces <code>MainForm</code>: title bar, menus, docking and status bar are WPF.</li>
-<li><code>UiDockHost</code> replaces DockPanelSuite. The 13 side panels are dock panes, the waterfall is the center.</li>
+<li><code>UiDockHost</code> replaces DockPanelSuite. The 13 side panels are dock panes, the waterfall was the center, and is now a pane too.</li>
 <li>Panels that were still Windows Forms were shown through <code>WinFormsHost</code>. None is left after stage 7.</li>
 <li>The layout is saved in <code>Ui.DockLayout</code>. The old <code>Ui.DockingLayoutString</code> is read once, to open the same
 panels, and is left in the file for the older versions.</li>
 </ul>
 <p>Known limits:</p>
 <ul>
-<li>The waterfall can be hidden but not floated, because the center of <code>UiDockHost</code> is not a pane.</li>
 <li>A panel that creates windows or shows <code>WaitBox</code> in its constructor processes messages. <code>PanelSlot</code> is
 protected against being entered twice for this reason, new code must be too.</li>
 </ul>

@@ -1806,6 +1806,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "users_guide/signal_monitor_panel.md",
+      "output": {
+        ".html": {
+          "relative_path": "users_guide/signal_monitor_panel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "users_guide/sky_view_panel.md",
       "output": {
         ".html": {
