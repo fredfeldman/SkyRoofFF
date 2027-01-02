@@ -49,7 +49,7 @@ CSCore 1.2.1.2              Copyright (c) Florian R.
                             Ms-PL ................................... Ms-PL.txt
                             https://github.com/filoe/cscore
 
-UILibrary 0.4.0             Copyright (C) 2026 fredfeldman
+UILibrary 0.19.0            Copyright (C) 2026 fredfeldman
  (UILibrary.Wpf, .Data)     GPL-3.0-or-later ........................ GPL-3.0.txt
                             https://github.com/fredfeldman/UILibrary
                             Contains tables calculated with CoolProp 8.1.0,
