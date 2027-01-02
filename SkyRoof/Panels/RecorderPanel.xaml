@@ -31,9 +31,6 @@
       </ui:UiMenuButton>
       <Button x:Name="LoadBtn" Content="Load" Margin="0,0,6,0" ToolTip="Load Recording" Click="LoadBtn_Click" />
       <Button x:Name="PlaybackBtn" Content="Play Back" IsEnabled="False" Margin="0,0,10,0" ToolTip="Play Back" Click="PlaybackBtn_Click" />
-      <Button x:Name="RawCaptureBtn" Content="Raw Capture" Margin="0,0,10,0" Click="RawCaptureBtn_Click"
-              ToolTip="Save the raw signal to disk, full SDR bandwidth" />
-      <TextBlock x:Name="RawCaptureLabel" Visibility="Collapsed" VerticalAlignment="Center" Margin="0,0,10,0" />
       <TextBlock x:Name="StatusLabel" Text="Ready" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
     </DockPanel>
 

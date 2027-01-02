@@ -56,6 +56,7 @@ namespace SkyRoof
       ctx.FrequencyControl.ctx = ctx;
       FrequencyWidget.SetContext(ctx);
       GainWidget.ctx = ctx;
+      RecordIqWidget.ctx = ctx;
       Clock.ctx = ctx;
       ctx.Announcer.ctx = ctx;
       ctx.AutoSelector.ctx = ctx;
@@ -153,6 +154,7 @@ namespace SkyRoof
       // save settings
       StoreDockingLayout();
       ctx.ClosePanels();
+      RecordIqWidget.Close();
       ctx.ReceptionMonitor.Log.Save();
 
       StoreWindowPosition();
@@ -261,7 +263,7 @@ namespace SkyRoof
 
     private void StopSdr()
     {
-      ctx.RecorderPanel?.StopRawCapture();
+      RecordIqWidget.Stop();
       ctx.Sdr?.Dispose();
       ctx.Sdr = null;
       UpdateSdrLabel();
@@ -281,7 +283,7 @@ namespace SkyRoof
 
     private void Sdr_DataAvailable(object? sender, DataEventArgs<Complex32> e)
     {
-      ctx.RecorderPanel?.AddRawSamples(e);
+      RecordIqWidget.AddSamples(e);
       lock (WidebandAnalyzerLock) WidebandSpectrumAnalyzer?.StartProcessing(e);
       ctx.Slicer?.StartProcessing(e);
       ctx.TelemetryPanel?.ProcessWidebandSamples(e);
