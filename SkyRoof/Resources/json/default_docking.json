@@ -21,6 +21,11 @@
       "groups": [
         { "panes": [ "TimelinePanel" ], "active": "TimelinePanel", "weight": 1 }
       ]
+    },
+    "center": {
+      "groups": [
+        { "panes": [ "WaterfallPanel" ], "active": "WaterfallPanel", "weight": 1 }
+      ]
     }
   },
   "floating": [],

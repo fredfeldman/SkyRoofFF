@@ -101,9 +101,7 @@
       </TextBlock>
     </StatusBar>
 
-    <!-- the waterfall is the center, all other panels are panes around it -->
-    <ui:UiDockHost x:Name="DockHost" Margin="6">
-      <ContentControl x:Name="WaterfallPlace" Focusable="False" />
-    </ui:UiDockHost>
+    <!-- the waterfall is a pane in the center, other panels can be docked around it and in the center too -->
+    <ui:UiDockHost x:Name="DockHost" Margin="6" CenterTakesPanes="True" />
   </DockPanel>
 </ui:UiWindow>

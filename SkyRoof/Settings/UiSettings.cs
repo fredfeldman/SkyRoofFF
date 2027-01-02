@@ -14,6 +14,8 @@ namespace SkyRoof
     public string? DockingLayoutString { get; set; }
 
     public string? DockLayout { get; set; }
+
+    // used only if DockLayout is from a version where the waterfall was not a pane. Still saved for those versions
     public bool WaterfallVisible { get; set; } = true;
 
     // the panels that already have a place chosen by the user or by the default layout
