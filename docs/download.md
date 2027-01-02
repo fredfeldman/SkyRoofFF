@@ -16,6 +16,13 @@ See [All Releases](https://github.com/fredfeldman/SkyRoofFF/releases)
 
 ### Release Notes
 
+#### v.1.60.5
+
+- the full bandwidth of the SDR can be recorded to SigMF files with the Record I/Q button on the title bar
+- pictures of the Meteor weather satellites (LRPT) are decoded in the Telemetry panel
+- AntSDR E200 support, over the network, receive only
+- the network control of the IC-9700 is set up and tested in one window
+
 #### v.1.60.4
 
 - network control of the IC-9700, without rigctld, skycatd or a USB cable. The audio received by the radio can be played too
