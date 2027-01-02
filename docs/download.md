@@ -19,7 +19,7 @@ See [All Releases](https://github.com/fredfeldman/SkyRoofFF/releases)
 #### v.1.60.5
 
 - the full bandwidth of the SDR can be recorded to SigMF files with the Record I/Q button on the title bar
-- pictures of the Meteor weather satellites (LRPT) are decoded in the Telemetry panel
+- pictures of the Meteor weather satellites (LRPT) are decoded in the Telemetry panel. Not yet tested with a satellite
 - AntSDR E200 support, over the network, receive only
 - the network control of the IC-9700 is set up and tested in one window
 

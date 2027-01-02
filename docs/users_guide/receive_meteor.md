@@ -4,6 +4,9 @@ The Russian weather satellites **METEOR M2-3** and **METEOR M2-4** send pictures
 137 MHz band. The signal is called LRPT, Low Rate Picture Transmission. SkyRoof receives it with the SDR and shows
 the pictures in the [Telemetry](telemetry_panel.md) panel while the satellite passes, no other program is needed.
 
+> [!NOTE]
+> This function has not yet been tested with a satellite.
+
 ## What You Need
 
 - an SDR with a sampling rate of at least 180 kHz. The signal is 120 kHz wide;
